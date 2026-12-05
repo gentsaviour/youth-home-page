@@ -3,581 +3,937 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NaijaYouth Empower — National Youth Empowerment Programme</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#172554" />
+  <meta name="description" content="Find scholarship and travel sponsorship pathways for your next step in education." />
+  <title>Horizon Pathways — Scholarships &amp; Travel Sponsorship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary-green: #008751;
-      --dark-green: #003820;
-      --black-bg: #111111;
-      --light-gray: #f4f6f5;
-      --text-dark: #1a1a1a;
-      --text-muted: #666666;
+      --navy: #172554;
+      --navy-deep: #101a3c;
+      --blue: #3659d9;
+      --blue-light: #edf2ff;
+      --gold: #f2b84b;
+      --ink: #1d2740;
+      --muted: #64708a;
+      --paper: #f7f8fc;
       --white: #ffffff;
+      --line: #e4e8f1;
+      --shadow: 0 18px 48px rgba(23, 37, 84, 0.1);
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
+    }
+
+    html {
       scroll-behavior: smooth;
+      scroll-padding-top: 88px;
     }
 
     body {
-      color: var(--text-dark);
+      color: var(--ink);
       background: var(--white);
-      line-height: 1.6;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
     }
 
-    /* ================= TOP BAR & NAVIGATION ================= */
-    .top-bar {
-      background: #0a0a0a;
-      color: #cccccc;
-      font-size: 13px;
-      padding: 10px 6%;
-      display: flex;
-      justify-content: space-between;
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid #222;
-    }
-
-    .top-bar-info {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .top-bar-info span i {
-      color: var(--primary-green);
-      margin-right: 6px;
-    }
-
-    .top-badge {
-      background: #e61c24;
-      color: white;
-      padding: 4px 12px;
-      border-radius: 20px;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 0.76rem;
       font-weight: 700;
-      font-size: 12px;
-      text-decoration: none;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
     }
 
-    .top-badge span {
-      background: var(--primary-green);
-      padding: 2px 6px;
-      border-radius: 10px;
-      margin-left: 4px;
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin: 0 auto 46px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin: 12px 0;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .topline {
+      background: var(--navy-deep);
+      color: #e9edfc;
+      font-size: 0.81rem;
+    }
+
+    .topline-inner {
+      display: flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topline a {
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
     }
 
     .navbar {
-      background: var(--white);
-      padding: 18px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       position: sticky;
+      z-index: 20;
       top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid rgba(228, 232, 241, 0.85);
+      backdrop-filter: blur(14px);
     }
 
-    .logo {
+    .nav-inner {
       display: flex;
+      min-height: 78px;
       align-items: center;
-      gap: 12px;
-      font-weight: 900;
-      font-size: 20px;
-      color: var(--primary-green);
-      text-decoration: none;
+      justify-content: space-between;
+      gap: 28px;
     }
 
-    .logo-circle {
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
       width: 40px;
       height: 40px;
-      background: var(--primary-green);
-      color: white;
-      border-radius: 50%;
-      display: grid;
       place-items: center;
+      border-radius: 13px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 1.03rem;
       font-weight: 800;
-      font-size: 16px;
+      transform: rotate(-4deg);
     }
 
     .nav-links {
       display: flex;
-      list-style: none;
-      gap: 28px;
       align-items: center;
+      gap: clamp(16px, 2.3vw, 30px);
+      list-style: none;
     }
 
     .nav-links a {
-      text-decoration: none;
-      color: var(--text-dark);
+      color: #4c5873;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: color 0.2s;
+      text-decoration: none;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--primary-green);
+    .nav-links a:focus-visible {
+      color: var(--blue);
+    }
+
+    .nav-links .nav-cta {
+      padding: 11px 18px;
+      border-radius: 6px;
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .nav-links .nav-cta:hover,
+    .nav-links .nav-cta:focus-visible {
+      background: var(--navy);
+      color: var(--white);
     }
 
     .menu-toggle {
       display: none;
       width: 44px;
       height: 44px;
-      border: 1px solid #dfe5e2;
-      border-radius: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       background: var(--white);
-      color: var(--dark-green);
+      color: var(--navy);
       cursor: pointer;
-      font-size: 24px;
-      line-height: 1;
+      font-size: 1.45rem;
     }
 
-    section,
-    #home {
-      scroll-margin-top: 82px;
-    }
-
-    /* ================= 1. HERO ("HELLO") SECTION ================= */
     .hero {
-      background: linear-gradient(115deg, #0d0d0d 58%, #024b2c 58.2%, #008751 100%);
-      color: var(--white);
-      padding: 110px 6% 140px;
       position: relative;
       overflow: hidden;
+      padding: 82px 0 96px;
+      background:
+        radial-gradient(ellipse at 2% 5%, rgba(84, 111, 220, 0.25), transparent 34%),
+        linear-gradient(120deg, var(--navy-deep), #1b326f 70%, #213d82);
+      color: var(--white);
     }
 
-    .hero-tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.1);
-      border-left: 4px solid var(--primary-green);
-      padding: 6px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      margin-bottom: 22px;
-      text-transform: uppercase;
+    .hero::after {
+      position: absolute;
+      right: -130px;
+      bottom: -270px;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255, 255, 255, 0.025), 0 0 0 110px rgba(255, 255, 255, 0.02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .hero .eyebrow {
+      color: #d3dcff;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5vw, 64px);
-      font-weight: 800;
-      line-height: 1.12;
-      max-width: 850px;
-      margin-bottom: 24px;
-    }
-
-    .hero p {
-      font-size: 17px;
-      color: #d6e4dd;
       max-width: 650px;
-      margin-bottom: 36px;
+      margin: 19px 0 20px;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2.8rem, 5.3vw, 4.65rem);
+      font-weight: 800;
+      letter-spacing: -0.065em;
+      line-height: 1.06;
     }
 
-    .hero-btns {
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      color: #d3d9eb;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
       display: flex;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
     }
 
-    .btn-primary {
-      background: var(--primary-green);
-      color: var(--white);
-      padding: 14px 30px;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 4px;
-      transition: background 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: #006b40;
-    }
-
-    .btn-outline {
-      border: 2px solid var(--white);
-      color: var(--white);
-      padding: 12px 28px;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 4px;
-      transition: all 0.2s;
-    }
-
-    .btn-outline:hover {
-      background: var(--white);
-      color: var(--text-dark);
-    }
-
-    /* ================= 2. SECOND SECTION (GREEN ACTION CARDS + ABOUT/MISSION) ================= */
-    .quick-cards-strip {
-      background: var(--primary-green);
-      padding: 45px 6%;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-
-    .action-card {
-      background: var(--white);
-      padding: 28px 22px;
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-      transition: transform 0.25s;
-      text-decoration: none;
-      color: var(--text-dark);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 165px;
-    }
-
-    .action-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card-icon-badge {
-      width: 56px;
-      height: 56px;
-      background: #eef6f2;
-      color: var(--primary-green);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      font-weight: 800;
-      align-self: flex-end;
-      margin-bottom: 16px;
-    }
-
-    .action-card h3 {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.4;
-      letter-spacing: 0.4px;
-    }
-
-    /* About / Welcome Sub-section */
-    .about-section {
-      padding: 90px 6%;
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .director-box {
-      position: relative;
-    }
-
-    .director-box img {
-      width: 100%;
-      max-width: 420px;
-      height: 460px;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-    }
-
-    .director-caption {
-      background: linear-gradient(90deg, #b89428, #8c6d14);
-      color: white;
-      padding: 14px 20px;
-      max-width: 420px;
-      text-align: center;
-    }
-
-    .director-caption h4 {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .director-caption p {
-      font-size: 12px;
-      opacity: 0.92;
-    }
-
-    .about-content h2 {
-      font-size: 36px;
-      font-weight: 800;
-      margin-bottom: 20px;
-      color: var(--text-dark);
-    }
-
-    .about-content p {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    .mission-block {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid #e0e0e0;
-    }
-
-    .mission-block h3 {
-      color: var(--primary-green);
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    /* ================= GALLERY SECTION (NIGERIAN YOUTH & LEADERSHIP) ================= */
-    .gallery-section {
-      background: var(--light-gray);
-      padding: 85px 6%;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 50px;
-    }
-
-    .section-header h2 {
-      font-size: 34px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-
-    .gallery-card {
-      background: var(--white);
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-      transition: transform 0.25s;
-    }
-
-    .gallery-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-info {
-      padding: 18px;
-      border-top: 3px solid var(--primary-green);
-    }
-
-    .gallery-info h4 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .gallery-info span {
-      font-size: 13px;
-      color: var(--primary-green);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .gallery-info p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* ================= 3. LAST SECTION (DIGITAL SERVICES + CONTACT & FOOTER) ================= */
-    .last-section {
-      padding: 85px 6% 40px;
-      background: var(--white);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      max-width: 1140px;
-      margin: 0 auto 80px;
-    }
-
-    .service-box {
-      background: var(--dark-green);
-      padding: 16px;
-      border-radius: 4px;
-      text-align: center;
-      transition: transform 0.25s;
-    }
-
-    .service-box:hover {
-      transform: translateY(-5px);
-    }
-
-    .service-inner {
-      background: var(--white);
-      padding: 32px 20px 26px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+    .button {
+      display: inline-flex;
+      min-height: 50px;
       align-items: center;
       justify-content: center;
-    }
-
-    .service-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: #eaf5f0;
-      color: var(--primary-green);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .service-inner h4 {
-      font-size: 15px;
+      gap: 10px;
+      padding: 12px 21px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--text-dark);
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .button-gold:hover {
+      background: #ffd071;
+    }
+
+    .button-outline {
+      border-color: rgba(255, 255, 255, 0.42);
+      color: var(--white);
+    }
+
+    .button-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      color: #c1cbe4;
+      font-size: 0.86rem;
+    }
+
+    .hero-note span {
+      color: var(--gold);
+      font-size: 1.08rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 430px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 14px 26px 26px 34px;
+      overflow: hidden;
+      border: 7px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px 18px 90px 18px;
+      background: #344b83;
+      box-shadow: 0 28px 60px rgba(4, 12, 38, 0.32);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-shade {
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(10, 23, 59, 0.65));
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 17px;
+      border: 1px solid rgba(23, 37, 84, 0.08);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      color: var(--navy);
+    }
+
+    .floating-card strong,
+    .floating-card small {
+      display: block;
+    }
+
+    .floating-card strong {
+      font-family: Manrope, sans-serif;
+      font-size: 0.93rem;
+    }
+
+    .floating-card small {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .floating-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff3d8;
+      color: #a56a00;
+      font-size: 1.1rem;
+    }
+
+    .card-top {
+      top: 0;
+      right: 0;
+    }
+
+    .card-bottom {
+      bottom: 0;
+      left: 0;
+    }
+
+    .impact-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: -1px;
+      padding: 25px 0;
+      background: var(--white);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .impact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 9px 16px;
+      text-align: left;
+    }
+
+    .impact-item + .impact-item {
+      border-left: 1px solid var(--line);
+    }
+
+    .impact-symbol {
+      color: var(--blue);
+      font-size: 1.55rem;
+    }
+
+    .impact-item strong,
+    .impact-item span {
+      display: block;
+    }
+
+    .impact-item strong {
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .impact-item span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .about-section {
+      padding: 100px 0;
+      background: var(--paper);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .about-image {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 420px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .image-caption {
+      position: absolute;
+      right: -22px;
+      bottom: 24px;
+      max-width: 240px;
+      padding: 17px 20px;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      background: var(--navy);
+      box-shadow: var(--shadow);
+      color: var(--white);
+    }
+
+    .image-caption strong,
+    .image-caption span {
+      display: block;
+    }
+
+    .image-caption strong {
+      font-family: Manrope, sans-serif;
+      font-size: 0.94rem;
+    }
+
+    .image-caption span {
+      color: #c4cde1;
+      font-size: 0.78rem;
+    }
+
+    .about-copy h2 {
+      margin: 13px 0 17px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      letter-spacing: -0.05em;
+      line-height: 1.16;
+    }
+
+    .about-copy > p {
+      margin-bottom: 15px;
+      color: var(--muted);
+    }
+
+    .value-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+      margin: 24px 0 28px;
+      list-style: none;
+    }
+
+    .value-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .check {
+      color: #248a67;
+      font-weight: 800;
+    }
+
+    .button-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .button-blue:hover {
+      background: var(--navy);
+    }
+
+    .opportunities-section {
+      padding: 96px 0 105px;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .opportunity-card {
+      position: relative;
+      overflow: hidden;
+      padding: 29px 27px 27px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 7px 25px rgba(23, 37, 84, 0.045);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .opportunity-icon {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 1.45rem;
+    }
+
+    .opportunity-card:nth-child(2) .opportunity-icon {
+      background: #fff3d8;
+      color: #a56a00;
+    }
+
+    .opportunity-card:nth-child(3) .opportunity-icon {
+      background: #e7f6f0;
+      color: #248a67;
+    }
+
+    .opportunity-card h3 {
+      margin: 20px 0 9px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: 1.17rem;
+      line-height: 1.35;
+    }
+
+    .opportunity-card p {
+      min-height: 76px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--blue);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      color: var(--navy);
+    }
+
+    .travel-section {
+      padding: 92px 0;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .travel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 68px;
+    }
+
+    .travel-copy .eyebrow {
+      color: #d3dcff;
+    }
+
+    .travel-copy h2 {
+      margin: 13px 0 16px;
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+    }
+
+    .travel-copy > p {
+      max-width: 520px;
+      color: #c4cde1;
+    }
+
+    .travel-points {
+      display: grid;
+      gap: 14px;
+      margin: 26px 0 29px;
+      list-style: none;
+    }
+
+    .travel-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #e4e9f4;
+      font-size: 0.93rem;
+    }
+
+    .travel-points span {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .travel-photo {
+      position: relative;
+      min-height: 390px;
+    }
+
+    .travel-photo img {
+      width: 100%;
+      height: 390px;
+      border: 6px solid rgba(255, 255, 255, 0.11);
+      border-radius: 12px 80px 12px 12px;
+      object-fit: cover;
+    }
+
+    .travel-tag {
+      position: absolute;
+      right: 16px;
+      bottom: -18px;
+      max-width: 270px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .stories-section {
+      padding: 100px 0;
+      background: var(--paper);
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .story-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .story-body {
+      padding: 23px;
+    }
+
+    .story-label {
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .story-body h3 {
+      margin: 8px 0;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: 1.12rem;
       line-height: 1.4;
     }
 
-    /* Contact Block inside Last Section */
-    .contact-section {
-      background: var(--white);
-      padding: 85px 6%;
+    .story-body p {
+      color: var(--muted);
+      font-size: 0.89rem;
     }
 
-    .contact-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      background: var(--light-gray);
-      border-radius: 8px;
-      padding: 50px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 40px;
+    .cta-section {
+      padding: 76px 0;
+      background: #f4f6ff;
     }
 
-    .contact-details h3 {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .contact-details p {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      font-size: 15px;
-    }
-
-    .contact-item {
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-
-    .contact-item strong {
-      display: block;
-      color: var(--primary-green);
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 0.6px;
-    }
-
-    .contact-form {
+    .cta-panel {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 40px 46px;
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: var(--shadow);
     }
 
-    .contact-form input,
-    .contact-form select,
-    .contact-form textarea {
-      width: 100%;
-      padding: 13px 15px;
-      border: 1px solid #d4d8d6;
-      border-radius: 4px;
-      font-size: 14px;
+    .cta-panel h2 {
+      margin-bottom: 6px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      letter-spacing: -0.04em;
+    }
+
+    .cta-panel p {
+      max-width: 600px;
+      color: var(--muted);
+    }
+
+    .contact-section {
+      padding: 92px 0;
       background: var(--white);
     }
 
-    .contact-form button {
-      background: var(--primary-green);
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+    }
+
+    .contact-copy h2 {
+      margin: 12px 0 14px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      letter-spacing: -0.05em;
+      line-height: 1.15;
+    }
+
+    .contact-copy p {
+      color: var(--muted);
+    }
+
+    .contact-note {
+      margin-top: 22px;
+      padding: 17px 19px;
+      border-left: 3px solid var(--gold);
+      background: var(--paper);
+      color: #4c5873;
+      font-size: 0.9rem;
+    }
+
+    .contact-options {
+      display: grid;
+      gap: 15px;
+    }
+
+    .contact-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-option:hover {
+      border-color: #b7c5ff;
+      background: #f8f9ff;
+    }
+
+    .contact-option-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 1.2rem;
+    }
+
+    .contact-option strong,
+    .contact-option span {
+      display: block;
+    }
+
+    .contact-option strong {
+      color: var(--navy);
+      font-size: 0.94rem;
+    }
+
+    .contact-option span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer {
+      padding: 30px 0;
+      background: var(--navy-deep);
+      color: #c4cde1;
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
       color: var(--white);
-      border: none;
-      padding: 15px;
-      font-weight: 700;
-      font-size: 15px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.2s;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
     }
 
-    .contact-form button:hover {
-      background: #006b40;
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
     }
 
-    footer {
-      background: #0d0d0d;
-      color: #aaaaaa;
-      text-align: center;
-      padding: 26px 6%;
-      font-size: 13px;
-      margin-top: 60px;
+    :focus-visible {
+      outline: 3px solid #f2b84b;
+      outline-offset: 3px;
     }
 
-    @media (max-width: 860px) {
-      .about-section,
-      .contact-container {
-        grid-template-columns: 1fr;
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 32px;
       }
 
-      .top-bar {
+      .hero-visual {
+        min-height: 370px;
+      }
+
+      .about-grid {
+        gap: 46px;
+      }
+
+      .travel-grid {
+        gap: 40px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .container {
+        width: min(100% - 36px, 600px);
+      }
+
+      .topline-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .topline-inner span {
         display: none;
       }
 
-      .navbar {
-        padding: 12px 5%;
-        position: sticky;
-      }
-
-      .logo {
-        font-size: 16px;
-      }
-
-      .logo-circle {
-        width: 36px;
-        height: 36px;
+      .nav-inner {
+        min-height: 68px;
       }
 
       .menu-toggle {
@@ -586,355 +942,416 @@
       }
 
       .nav-links {
-        display: none;
         position: absolute;
         top: 100%;
-        left: 0;
         right: 0;
-        background: var(--white);
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-        padding: 10px 5% 18px;
-        flex-direction: column;
+        left: 0;
+        display: none;
         align-items: stretch;
         gap: 0;
+        padding: 8px 18px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--white);
+        box-shadow: 0 16px 24px rgba(23, 37, 84, 0.1);
       }
 
       .nav-links.open {
         display: flex;
+        flex-direction: column;
       }
 
       .nav-links a {
         display: block;
-        padding: 12px 8px;
-        border-bottom: 1px solid #edf0ee;
+        padding: 11px 8px;
+        font-size: 0.94rem;
       }
 
-      .hero {
-        padding: 76px 5% 90px;
-        background: linear-gradient(150deg, #0d0d0d 58%, #006b40 58.2%, #008751 100%);
-      }
-
-      .hero h1 {
-        font-size: 38px;
-      }
-
-      .hero p {
-        font-size: 15px;
-      }
-
-      .about-section,
-      .gallery-section,
-      .last-section,
-      .contact-section {
-        padding-left: 5%;
-        padding-right: 5%;
-      }
-
-      .about-section {
-        padding-top: 60px;
-        padding-bottom: 60px;
-        gap: 36px;
-      }
-
-      .director-box img,
-      .director-caption {
-        max-width: none;
-      }
-
-      .director-box img {
-        height: 380px;
-      }
-
-      .contact-container {
-        padding: 32px 22px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .hero h1 {
-        font-size: 32px;
-      }
-
-      .hero-btns,
-      .hero-btns a {
-        width: 100%;
-      }
-
-      .hero-btns a {
+      .nav-links .nav-cta {
+        margin-top: 6px;
         text-align: center;
       }
 
-      .cards-grid,
-      .gallery-grid,
-      .services-grid {
+      .hero {
+        padding: 64px 0 72px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .travel-grid,
+      .contact-grid {
         grid-template-columns: 1fr;
       }
 
-      .about-content h2,
-      .section-header h2 {
-        font-size: 28px;
+      .hero-grid {
+        gap: 35px;
       }
 
-      .director-box img {
-        height: 320px;
+      .hero h1 {
+        font-size: clamp(2.65rem, 10vw, 4rem);
       }
 
-      .contact-details h3 {
-        font-size: 24px;
+      .hero-visual {
+        min-height: min(74vw, 420px);
+        margin: 0 8px;
+      }
+
+      .hero-photo {
+        inset: 14px 18px 20px 25px;
+      }
+
+      .impact-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .impact-item {
+        justify-content: flex-start;
+        padding: 10px 0;
+      }
+
+      .impact-item + .impact-item {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .about-section,
+      .opportunities-section,
+      .stories-section,
+      .contact-section {
+        padding: 72px 0;
+      }
+
+      .about-grid {
+        gap: 38px;
+      }
+
+      .about-image {
+        min-height: 330px;
+        margin-right: 14px;
+      }
+
+      .about-image img {
+        height: 330px;
+      }
+
+      .image-caption {
+        right: -14px;
+      }
+
+      .opportunity-grid,
+      .stories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .opportunity-card p {
+        min-height: 0;
+      }
+
+      .travel-section {
+        padding: 72px 0;
+      }
+
+      .travel-photo,
+      .travel-photo img {
+        min-height: 300px;
+        height: 300px;
+      }
+
+      .cta-panel {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px 24px;
+      }
+
+      .contact-grid {
+        gap: 30px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 30px);
+      }
+
+      .brand {
+        font-size: 1.02rem;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .floating-card {
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .floating-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+      }
+
+      .value-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- TOP INFO BAR -->
-  <div class="top-bar">
-    <div class="top-bar-info">
-      <span><i>✉</i> info@naijayouthempower.gov.ng</span>
-      <span><i>🕒</i> Open hours: Mon - Fri 8.00 am - 5.00 pm</span>
-      <span><i>❓</i> YOUTH HELP DESK</span>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span>Helping learners find their next opportunity</span>
+      <a href="#opportunities">Explore funding pathways <span aria-hidden="true">→</span></a>
     </div>
-    <a href="#contact" class="top-badge">nyepportal <span>.ng</span></a>
   </div>
 
-  <!-- NAVIGATION BAR -->
-  <nav class="navbar">
-    <a href="#home" class="logo">
-      <div class="logo-circle">NY</div>
-      <span>NAIJAYOUTH</span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
-    <ul class="nav-links" id="main-navigation">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About Us</a></li>
-      <li><a href="#programs">Programs</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#services">Digital Portals</a></li>
-      <li><a href="#contact">Contact Us</a></li>
-    </ul>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Horizon Pathways home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>Horizon Pathways</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
+      <ul class="nav-links" id="main-navigation">
+        <li><a href="#about">About</a></li>
+        <li><a href="#opportunities">Scholarships</a></li>
+        <li><a href="#travel">Travel Sponsorship</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a class="nav-cta" href="#contact">Get guidance <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
   </nav>
 
-  <!-- ================= 1. HERO ("HELLO") SECTION ================= -->
-  <header id="home" class="hero">
-    <div class="hero-tag">NYEP — 2026 COHORT</div>
-    <h1>Nigerian Youth Skills, Innovation &amp; Enterprise Programme</h1>
-    <p>
-      Equipping young Nigerians across all 36 states and the FCT with practical digital skills, vocational mastery, startup seed grants, and mentorship to build sustainable careers and thriving businesses.
-    </p>
-    <div class="hero-btns">
-      <a href="#contact" class="btn-primary">Apply for 2026 Cohort</a>
-      <a href="#about" class="btn-outline">Explore Programme</a>
+  <main>
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Your next chapter starts here</span>
+          <h1>Big dreams deserve a <span>way forward.</span></h1>
+          <p class="hero-copy">Explore scholarship and travel sponsorship pathways that can help you study, attend an academic programme, or take your learning further.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#opportunities">Explore scholarships <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#travel">Find travel support</a>
+          </div>
+          <p class="hero-note"><span aria-hidden="true">✦</span> Clear guidance for every step of your search.</p>
+        </div>
+        <div class="hero-visual" aria-label="Students walking across a university campus">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="University students walking together on campus" />
+            <div class="photo-shade"></div>
+          </div>
+          <div class="floating-card card-top">
+            <span class="floating-icon" aria-hidden="true">✈</span>
+            <span><strong>Study beyond borders</strong><small>Explore travel pathways</small></span>
+          </div>
+          <div class="floating-card card-bottom">
+            <span class="floating-icon" aria-hidden="true">✦</span>
+            <span><strong>Find your fit</strong><small>Funding for different goals</small></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="impact-strip" aria-label="Ways to explore">
+      <div class="container impact-grid">
+        <div class="impact-item">
+          <span class="impact-symbol" aria-hidden="true">◎</span>
+          <div><strong>Study support</strong><span>Explore academic funding</span></div>
+        </div>
+        <div class="impact-item">
+          <span class="impact-symbol" aria-hidden="true">✈</span>
+          <div><strong>Travel opportunities</strong><span>Plan for learning abroad</span></div>
+        </div>
+        <div class="impact-item">
+          <span class="impact-symbol" aria-hidden="true">↗</span>
+          <div><strong>Practical guidance</strong><span>Prepare a stronger application</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Students studying together in a university library" loading="lazy" />
+          <div class="image-caption">
+            <strong>Make your next move</strong>
+            <span>One informed step at a time</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">A clearer path to opportunity</span>
+          <h2>Find support that matches your ambition.</h2>
+          <p>Scholarship and travel funding can be difficult to navigate. Horizon Pathways helps you understand the kinds of opportunities available and what to consider before you apply.</p>
+          <p>Start with your goals, check each provider's requirements, and give yourself time to prepare a thoughtful application.</p>
+          <ul class="value-list">
+            <li><span class="check" aria-hidden="true">✓</span> Academic scholarships</li>
+            <li><span class="check" aria-hidden="true">✓</span> Conference travel grants</li>
+            <li><span class="check" aria-hidden="true">✓</span> Exchange programmes</li>
+            <li><span class="check" aria-hidden="true">✓</span> Application preparation</li>
+          </ul>
+          <a class="button button-blue" href="#opportunities">See opportunity types <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="opportunities-section" id="opportunities">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Explore your options</span>
+          <h2>Choose a pathway that fits your goals.</h2>
+          <p>Different opportunities support different stages of your learning journey. Start with the one that best describes what you want to do.</p>
+        </div>
+        <div class="opportunity-grid">
+          <article class="opportunity-card">
+            <div class="opportunity-icon" aria-hidden="true">◎</div>
+            <h3>Scholarships &amp; tuition support</h3>
+            <p>Look for awards that help with tuition, study materials, or other education costs. Eligibility and coverage vary by provider.</p>
+            <a class="text-link" href="#contact">Get application guidance <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="opportunity-card">
+            <div class="opportunity-icon" aria-hidden="true">✈</div>
+            <h3>Travel sponsorship</h3>
+            <p>Explore support for academic exchange, research visits, conferences, and other learning experiences away from home.</p>
+            <a class="text-link" href="#travel">Explore travel support <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="opportunity-card">
+            <div class="opportunity-icon" aria-hidden="true">✧</div>
+            <h3>Research &amp; learning grants</h3>
+            <p>Find out whether a grant could support a project, specialist training, or a short course relevant to your field.</p>
+            <a class="text-link" href="#contact">Plan your next step <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="travel-section" id="travel">
+      <div class="container travel-grid">
+        <div class="travel-copy">
+          <span class="eyebrow">Travel sponsorship</span>
+          <h2>Take your learning further.</h2>
+          <p>Some academic opportunities involve travel. Before applying, understand what the sponsor covers, what you must pay yourself, and which documents you need.</p>
+          <ul class="travel-points">
+            <li><span aria-hidden="true">01</span> Confirm the event, programme, or host institution is legitimate.</li>
+            <li><span aria-hidden="true">02</span> Review funding coverage, deadlines, and eligibility carefully.</li>
+            <li><span aria-hidden="true">03</span> Prepare your travel documents well ahead of time.</li>
+          </ul>
+          <a class="button button-gold" href="#contact">Get ready to apply <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="travel-photo">
+          <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Travel destination with a scenic view" loading="lazy" />
+          <div class="travel-tag">A world of learning can begin with one opportunity.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories-section" id="stories">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Make a strong start</span>
+          <h2>Small steps make applications stronger.</h2>
+          <p>A little preparation can help you approach each opportunity with clarity and confidence.</p>
+        </div>
+        <div class="stories-grid">
+          <article class="story-card">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Student reviewing application notes at a desk" loading="lazy" />
+            <div class="story-body">
+              <span class="story-label">Get organized</span>
+              <h3>Build a simple application timeline</h3>
+              <p>Keep track of deadlines, required documents, references, and follow-up dates in one place.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Notebook and pen used for study planning" loading="lazy" />
+            <div class="story-body">
+              <span class="story-label">Tell your story</span>
+              <h3>Connect your goals to your experience</h3>
+              <p>Explain what you hope to learn and how the opportunity relates to your next step.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Students working together and sharing ideas" loading="lazy" />
+            <div class="story-body">
+              <span class="story-label">Check before applying</span>
+              <h3>Verify the provider and the offer</h3>
+              <p>Use official provider websites and be cautious of requests for unexpected fees or sensitive information.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Ready to explore what's possible?</h2>
+            <p>Review the opportunity types, make a shortlist, and confirm the details with each official provider.</p>
+          </div>
+          <a class="button button-blue" href="#opportunities">Browse pathways <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Your next step</span>
+          <h2>Make your search count.</h2>
+          <p>Use the official contact details on each scholarship or travel programme's website to confirm requirements, deadlines, and funding terms before you apply.</p>
+          <div class="contact-note">Horizon Pathways is an informational concept page. It does not award scholarships or provide travel funding. Always verify opportunities directly with the sponsoring organization.</div>
+        </div>
+        <div class="contact-options">
+          <a class="contact-option" href="#opportunities">
+            <span class="contact-option-icon" aria-hidden="true">⌕</span>
+            <span><strong>Explore opportunity types</strong><span>Compare scholarships, grants, and travel support</span></span>
+          </a>
+          <a class="contact-option" href="#travel">
+            <span class="contact-option-icon" aria-hidden="true">✈</span>
+            <span><strong>Prepare for travel support</strong><span>Review key planning considerations</span></span>
+          </a>
+          <a class="contact-option" href="#about">
+            <span class="contact-option-icon" aria-hidden="true">↗</span>
+            <span><strong>Learn how to get started</strong><span>Build a clear plan for your search</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Horizon Pathways</span>
+      <span>Explore thoughtfully. Apply confidently. Verify every opportunity.</span>
+      <a href="#home">Back to top ↑</a>
     </div>
-  </header>
-
-  <!-- ================= 2. SECOND SECTION (QUICK CARDS + ABOUT & MISSION) ================= -->
-  <section id="programs" class="quick-cards-strip">
-    <div class="cards-grid">
-      <a href="#contact" class="action-card">
-        <div class="card-icon-badge">01</div>
-        <h3>Apply for Tech &amp; Digital Bootcamp</h3>
-      </a>
-      <a href="#contact" class="action-card">
-        <div class="card-icon-badge">02</div>
-        <h3>Register for MSME Startup Grant</h3>
-      </a>
-      <a href="#contact" class="action-card">
-        <div class="card-icon-badge">03</div>
-        <h3>Vocational &amp; Agro-Allied Training</h3>
-      </a>
-      <a href="#contact" class="action-card">
-        <div class="card-icon-badge">04</div>
-        <h3>Become a Youth Mentor</h3>
-      </a>
-      <a href="#services" class="action-card">
-        <div class="card-icon-badge">05</div>
-        <h3>Verify Certificate &amp; Status</h3>
-      </a>
-    </div>
-  </section>
-
-  <section id="about" class="about-section">
-    <div class="director-box">
-      <img
-        src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=800&q=80"
-        alt="Chukwuemeka Okafor - National Programme Coordinator"
-      />
-      <div class="director-caption">
-        <h4>Dr. Chukwuemeka A. Okafor</h4>
-        <p>National Coordinator, Nigerian Youth Empowerment Programme (NYEP)</p>
-      </div>
-    </div>
-
-    <div class="about-content">
-      <h2>Welcome to NYEP</h2>
-      <p>
-        Established to bridge the unemployment and skills gap across Nigeria, the Nigerian Youth Empowerment Programme (NYEP) connects ambitious young citizens aged 18–35 with industry-recognized training, modern workspace hubs, and non-repayable enterprise grants.
-      </p>
-      <p>
-        From software engineering in Lagos and renewable energy installation in Kano to modern agribusiness in Benue and Port Harcourt, our curriculum is tailored to real economic opportunities.
-      </p>
-
-      <div class="mission-block">
-        <h3>Our Mission</h3>
-        <p>
-          To empower every Nigerian youth with market-ready skills, ethical leadership, and accessible capital that foster self-reliance, job creation, and national economic growth.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= GALLERY SECTION ================= -->
-  <section id="gallery" class="gallery-section">
-    <div class="section-header">
-      <h2>Beneficiaries &amp; Impact Gallery</h2>
-      <p>Meet some of our outstanding young innovators, artisans, and cohort leaders transforming communities across Nigeria.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=80"
-          alt="Amina Yusuf"
-        />
-        <div class="gallery-info">
-          <h4>Amina Yusuf</h4>
-          <span>Kaduna State • Software Engineering Track</span>
-          <p>Built an agritech mobile platform connecting 1,200 smallholder farmers directly to buyers.</p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=700&q=80"
-          alt="Tunde Adeyemi"
-        />
-        <div class="gallery-info">
-          <h4>Tunde Adeyemi</h4>
-          <span>Lagos State • Solar &amp; Renewable Energy</span>
-          <p>Launched a clean-energy installation enterprise powering over 85 local retail shops.</p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=700&q=80"
-          alt="Ngozi Nwosu"
-        />
-        <div class="gallery-info">
-          <h4>Ngozi Nwosu</h4>
-          <span>Rivers State • Fashion &amp; Garment Export</span>
-          <p>Expanded her Port Harcourt tailoring hub with industrial machines funded by NYEP seed capital.</p>
-        </div>
-      </div>
-
-      <div class="gallery-card">
-        <img
-          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80"
-          alt="Ibrahim Danjuma"
-        />
-        <div class="gallery-info">
-          <h4>Ibrahim Danjuma</h4>
-          <span>Abuja (FCT) • Data Analytics &amp; FinTech</span>
-          <p>Transitioned from an NYEP internship into a full-time junior data analyst role.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 3. LAST SECTION (DIGITAL SERVICES + CONTACT) ================= -->
-  <section id="services" class="last-section">
-    <div class="section-header">
-      <h2>Digital Services &amp; Portals</h2>
-      <p>Access our integrated youth support platforms, learning management systems, and grant verification tools.</p>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-box">
-        <div class="service-inner">
-          <div class="service-circle">💻</div>
-          <h4>National Youth Learning Portal (NYLP)</h4>
-        </div>
-      </div>
-
-      <div class="service-box">
-        <div class="service-inner">
-          <div class="service-circle">💰</div>
-          <h4>MSME Seed Grant Disbursement Tracker</h4>
-        </div>
-      </div>
-
-      <div class="service-box">
-        <div class="service-inner">
-          <div class="service-circle">🎓</div>
-          <h4>National Skills Certification Registry</h4>
-        </div>
-      </div>
-
-      <div class="service-box">
-        <div class="service-inner">
-          <div class="service-circle">🤝</div>
-          <h4>Corporate Internship &amp; Job Matching</h4>
-        </div>
-      </div>
-
-      <div class="service-box">
-        <div class="service-inner">
-          <div class="service-circle">🏢</div>
-          <h4>State Innovation Hubs Directory</h4>
-        </div>
-      </div>
-
-      <div class="service-box">
-        <div class="service-inner">
-          <div class="service-circle">📊</div>
-          <h4>Community Impact Monitoring System</h4>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ================= CONTACT SECTION ================= -->
-  <section id="contact" class="contact-section">
-    <div class="contact-container">
-      <div class="contact-details">
-        <h3>Get In Touch With Us</h3>
-        <p>Have questions about eligibility, state training centers, or grant applications? Reach out to our national support team.</p>
-
-        <div class="contact-item">
-          <strong>Head Office</strong>
-          Plot 42, Independence Avenue, Central Business District, Abuja, Nigeria
-        </div>
-
-        <div class="contact-item">
-          <strong>South-South Zonal Hub</strong>
-          18 Aba Road, Port Harcourt, Rivers State
-        </div>
-
-        <div class="contact-item">
-          <strong>Email &amp; Helpline</strong>
-          support@naijayouthempower.gov.ng | +234 (0) 800-693-7435
-        </div>
-      </div>
-
-      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Your message has been received by the NYEP support desk.');">
-        <input type="text" placeholder="Full Name (e.g., Chinedu Eze)" required />
-        <input type="email" placeholder="Email Address" required />
-        <select required>
-          <option value="">Select Programme Track</option>
-          <option value="tech">Tech &amp; Digital Skills</option>
-          <option value="grant">MSME Startup Grant</option>
-          <option value="vocational">Vocational &amp; Trade Skills</option>
-          <option value="agro">Agro-Allied Enterprise</option>
-        </select>
-        <textarea rows="4" placeholder="Write your message or enquiry here..." required></textarea>
-        <button type="submit">Send Message</button>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    &copy; 2026 Nigerian Youth Empowerment Programme (NYEP). All Rights Reserved.
   </footer>
 
   <script>
@@ -957,6 +1374,5 @@
       });
     });
   </script>
-
 </body>
 </html>
